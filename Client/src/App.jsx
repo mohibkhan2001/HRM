@@ -1,11 +1,13 @@
-import MainLayout from "./layouts/MainLayout";
 
-const App = () => {
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./routes/AppRoutes";
+
+function App() {
   return (
-    <div>
-      <MainLayout/>
-    </div>
-  )
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
