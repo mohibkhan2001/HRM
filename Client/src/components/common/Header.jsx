@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import AddEmployeeBtn from "./addEmployeeBtn";
+import { getCurrentDate } from "../../utils/dateUtils";
 
 const pageNames = {
   "/hr/dashboard": "Dashboard",
@@ -21,27 +22,14 @@ const pageNames = {
 const Header = ({ isSidebarCollapsed }) => {
   const location = useLocation();
   const currentPage = pageNames[location.pathname] || "Dashboard";
-  const [currentDate, setCurrentDate] = useState(() =>
-    new Intl.DateTimeFormat("en-US", {
-      weekday: "long",
-      month: "short",
-      day: "numeric",
-    }).format(new Date())
-  );
+  const [currentDate, setCurrentDate] = useState(getCurrentDate());
 
   useEffect(() => {
-    const updateDate = () => {
-      setCurrentDate(
-        new Intl.DateTimeFormat("en-US", {
-          weekday: "long",
-          month: "short",
-          day: "numeric",
-        }).format(new Date())
-      );
-    };
+    const intervalId = setInterval(() => {
+      setCurrentDate(getCurrentDate());
+    }, 60_000);
 
-    const intervalId = window.setInterval(updateDate, 60_000);
-    return () => window.clearInterval(intervalId);
+    return () => clearInterval(intervalId);
   }, []);
 
   return (
@@ -52,9 +40,11 @@ const Header = ({ isSidebarCollapsed }) => {
     >
       <div className="header-breadcrumb flex h-full items-center">
         <div className="flex items-center gap-2 whitespace-nowrap text-[13px]">
-          <span className="font-medium text-slate-400">HRM360</span>
+          <span className="font-medium text-slate-300">HRM360</span>
           <ChevronRight size={14} className="text-slate-300" />
-          <span className="font-semibold text-slate-700">{currentPage}</span>
+          <span className="font-semibold text-slate-500 bg-primary py-2 px-4 rounded-full">
+            {currentPage}
+          </span>
         </div>
       </div>
 
@@ -73,7 +63,7 @@ const Header = ({ isSidebarCollapsed }) => {
           </span>
         </label>
 
-        <div className="header-date flex h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-[12px] text-slate-600">
+        <div className="header-date flex h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-[12px] text-slate-600 select-none">
           <CalendarDays size={15} className="text-slate-400" />
           <span>{currentDate}</span>
         </div>
@@ -97,7 +87,7 @@ const Header = ({ isSidebarCollapsed }) => {
           </span>
         </button>
 
-        <AddEmployeeBtn/>
+        <AddEmployeeBtn />
       </div>
     </header>
   );

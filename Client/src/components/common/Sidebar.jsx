@@ -28,13 +28,34 @@ import {
   FileBarChart,
   Settings,
   ChevronLeft,
+  LogOut,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
 import { Tooltip } from "react-tooltip";
 import "react-tooltip/dist/react-tooltip.css";
 
-const Sidebar = ({ isCollapsed, onToggle }) => {
+const Sidebar = ({
+  isCollapsed,
+  onToggle,
+  currentUser = { name: "Mohib Khan", role: "HR Admin" },
+  onLogout,
+}) => {
+  const initials = currentUser.name
+    .split(" ")
+    .map((namePart) => namePart[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  const handleLogout = () => {
+    if (onLogout) {
+      onLogout();
+      return;
+    }
+
+    window.location.assign("/login");
+  };
 
   const sidebarMenus = [
     {
@@ -185,7 +206,7 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
                             isCollapsed ? "justify-center" : ""
                           } rounded-md px-3 py-2.5 transition-all duration-200 ${
                             isActive
-                              ? "bg-primary-active text-[var(--color-primary)]"
+                              ? "bg-primary text-[var(--color-primary)]"
                               : "text-gray-500"
                           }`
                         }
@@ -215,6 +236,41 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
             </ul>
           </div>
         ))}
+
+      <div
+        className={`sidebar-footer ${isCollapsed ? "sidebar-footer--collapsed" : ""}`}
+      >
+        {isCollapsed ? (
+          <button
+            type="button"
+            onClick={handleLogout}
+            aria-label={`Log out ${currentUser.name}`}
+            title="Log out"
+            className="sidebar-user-avatar sidebar-footer-logout"
+          >
+            <LogOut size={17} strokeWidth={1.8} />
+          </button>
+        ) : (
+          <>
+            <div className="sidebar-user-avatar" aria-hidden="true">
+              {initials}
+            </div>
+            <div className="sidebar-user-details">
+              <strong>{currentUser.name}</strong>
+              <span>{currentUser.role}</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label={`Log out ${currentUser.name}`}
+              title="Log out"
+              className="sidebar-footer-logout"
+            >
+              <LogOut size={17} strokeWidth={1.8} />
+            </button>
+          </>
+        )}
+      </div>
 
       </div>
       </aside>

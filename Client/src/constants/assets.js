@@ -5,7 +5,7 @@ export const sidebarMenus = {
     {
       title: "Overview",
       items: [
-        { label: "Dashboard", icon: "LayoutDashboard", path: "/dashboard" },
+        { label: "Dashboard", icon: "LayoutDashboard", path: "/hrm/dashboard" },
         {
           label: "Analytics & Insights",
           icon: "ChartNoAxesCombined",
@@ -74,7 +74,7 @@ export const sidebarMenus = {
     {
       title: "Overview",
       items: [
-        { label: "Dashboard", icon: "LayoutDashboard", path: "/dashboard" },
+        { label: "Dashboard", icon: "LayoutDashboard", path: "/hr/dashboard" },
         { label: "Notifications", icon: "Bell", path: "/notifications" },
       ],
     },
@@ -347,3 +347,109 @@ export const sidebarMenus = {
     },
   ],
 };
+
+import {
+  FiUsers,
+  FiCheck,
+  FiCalendar,
+  FiClock,
+  FiUserPlus,
+  FiMoreHorizontal,
+  FiChevronUp,
+  FiChevronDown,
+} from "react-icons/fi";
+
+export const dashboardStatsData = [
+  {
+    id: "total-employees",
+    title: "Total employees",
+    value: 248,
+    trend: {
+      direction: "up", // "up" | "down"
+      highlight: "12.5%",
+      label: "vs last month",
+    },
+    icon: FiUsers,
+    badgeStyle: {
+      bgClass: "bg-purple-100/80",
+      iconClass: "text-purple-600",
+    },
+  },
+  {
+    id: "present-today",
+    title: "Present today",
+    value: 216,
+    trend: {
+      direction: "up",
+      highlight: "3.2%",
+      label: "87% attendance",
+    },
+    icon: FiCheck,
+    badgeStyle: {
+      bgClass: "bg-emerald-100/80",
+      iconClass: "text-emerald-600",
+    },
+  },
+  {
+    id: "on-leave",
+    title: "On leave / HD",
+    value: 18,
+    trend: {
+      direction: "down",
+      highlight: "2.1%",
+      label: "7.3% of workforce",
+    },
+    icon: FiCalendar,
+    badgeStyle: {
+      bgClass: "bg-amber-100/80",
+      iconClass: "text-amber-600",
+    },
+  },
+  {
+    id: "pending-requests",
+    title: "Pending Leave / HD requests",
+    value: 12,
+    trend: {
+      direction: "up",
+      highlight: "4 new",
+      label: "need your attention",
+    },
+    icon: FiClock,
+    badgeStyle: {
+      bgClass: "bg-indigo-100/80",
+      iconClass: "text-indigo-600",
+    },
+  },
+  {
+    id: "new-joiners",
+    title: "New joiners",
+    value: 8,
+    trend: {
+      direction: "up",
+      highlight: "2 more",
+      label: "than last month",
+    },
+    icon: FiUserPlus,
+    badgeStyle: {
+      bgClass: "bg-purple-100/80",
+      iconClass: "text-purple-600",
+    },
+  },
+];
+
+export const actionIcons = {
+  more: FiMoreHorizontal,
+  up: FiChevronUp,
+  down: FiChevronDown,
+};
+
+
+export const WEEKLY_ATTENDANCE_DATA = [
+  { day: "Mon", present: 76, absent: 16, late: 8 },
+  { day: "Tue", present: 78, absent: 14, late: 8 },
+  { day: "Wed", present: 79, absent: 13, late: 8 },
+  { day: "Thu", present: 73, absent: 18, late: 9 },
+  { day: "Fri", present: 81, absent: 12, late: 7 },
+  { day: "Sat", present: 75, absent: 17, late: 8 },
+  { day: "Sun", present: 80, absent: 13, late: 7 },
+];
