@@ -10,17 +10,17 @@ import MainLayout from "../layouts/MainLayout";
 import MainAdminDashboard from "../pages/dashboard/Admin/MainAdminDashboard";
 import TeamLeadDashboard from "../pages/dashboard/Team Lead/TeamLeadDashboard";
 import EmployeeDashboard from "../pages/dashboard/Employee/EmployeeDashboard";
-import HRDashboard from "../pages/dashboard/HR/HRDashboard"
+import HRDashboard from "../pages/dashboard/HR/HR_Dashboard/HRDashboard"
 
 
 // Example Module Pages
-import Employees from "../pages/employees/Employees";
-import Departments from "../pages/employees/Departments";
 import Attendance from "../pages/attendance/Attendance";
 import LeaveManagement from "../pages/leaves/LeaveManagement";
 import Payroll from "../pages/payroll/Payroll";
 import Recruitment from "../pages/recruitment/Recruitment";
 import Settings from "../pages/settings/Settings";
+import Employees from "../pages/dashboard/HR/employees/Employees";
+import Departments from "../pages/dashboard/HR/employees/Departments";
 
 const AppRoutes = () => {
   return (

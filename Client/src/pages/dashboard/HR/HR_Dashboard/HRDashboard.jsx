@@ -6,7 +6,7 @@ import UpcomingEventsCard from "./UpcomingEventsCard";
 
 const HRDashboard = () => {
   return (
-    <div className="flex flex-col gap-6 px-6 py-6 lg:px-10">
+    <div className="flex flex-col gap-6 px-6 py-12 lg:px-10">
       <DashboardStats />
       <StatsCards />
       <AttendanceOverviewChart />

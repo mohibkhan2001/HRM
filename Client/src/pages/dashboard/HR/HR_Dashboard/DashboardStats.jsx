@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { InputAdornment, Popover, TextField } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -6,8 +6,8 @@ import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { PickerDay } from "@mui/x-date-pickers/PickerDay";
 import dayjs from "dayjs";
-import { getCurrentDate } from "../../../utils/dateUtils";
-import AddEmployeeBtn from "../../../components/common/addEmployeeBtn";
+import AddEmployeeBtn from "../../../../components/common/addEmployeeBtn";
+import Greetings from "../../../../components/dashboard/Greetings";
 
 const RangePickerDay = ({ day, startDate, endDate, ...other }) => {
   const isRangeStart = day.isSame(startDate, "day");
@@ -41,20 +41,13 @@ const RangePickerDay = ({ day, startDate, endDate, ...other }) => {
 };
 
 const DashboardStats = () => {
-  const [currentDate, setCurrentDate] = useState(getCurrentDate());
   const [dateRangeAnchor, setDateRangeAnchor] = useState(null);
   const [dateRange, setDateRange] = useState(() => {
     const today = dayjs();
     return { startDate: today.startOf("month"), endDate: today };
   });
 
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setCurrentDate(getCurrentDate());
-    }, 60_000);
-
-    return () => clearInterval(intervalId);
-  }, []);
+  
 
   const handleDateSelect = (date) => {
     if (!date || !date.isValid()) return;
@@ -80,17 +73,9 @@ const DashboardStats = () => {
     : `${dateRange.startDate.format("MMM D, YYYY")} – Select end date`;
 
   return (
-    <div className="dashboard_stats flex flex-wrap items-center justify-between gap-6 py-10">
+    <div className="dashboard_stats flex flex-wrap items-center justify-between gap-6">
       {/* Greetings section */}
-      <div className="greetings flex flex-col gap-4">
-        <span className="text-sm font-medium text-primary">{currentDate}</span>
-        <div className="flex flex-col gap-3">
-          <h1 className="text-5xl font-bold">Good Morning, Mohib Khan</h1>
-          <p className="font-light text-gray-400">
-            Here’s what’s happening with your team today.
-          </p>
-        </div>
-      </div>
+      <Greetings/>
 
       {/* Date range picker & actions */}
       <div className="cta_date flex flex-wrap items-center justify-end gap-3">
