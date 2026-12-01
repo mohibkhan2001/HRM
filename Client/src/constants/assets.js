@@ -437,6 +437,54 @@ export const dashboardStatsData = [
   },
 ];
 
+export const employeesData = [
+  {
+    id: "EMP-001",
+    name: "Ava Patel",
+    email: "ava.patel@example.com",
+    role: "HR Manager",
+    department: "Human Resources",
+    status: "Active",
+    joinedAt: "2023-04-15",
+  },
+  {
+    id: "EMP-002",
+    name: "Noah Williams",
+    email: "noah.williams@example.com",
+    role: "Software Engineer",
+    department: "Engineering",
+    status: "Active",
+    joinedAt: "2022-09-05",
+  },
+  {
+    id: "EMP-003",
+    name: "Mia Chen",
+    email: "mia.chen@example.com",
+    role: "Product Designer",
+    department: "Design",
+    status: "On leave",
+    joinedAt: "2024-01-22",
+  },
+  {
+    id: "EMP-004",
+    name: "Liam Johnson",
+    email: "liam.johnson@example.com",
+    role: "Finance Analyst",
+    department: "Finance",
+    status: "Active",
+    joinedAt: "2021-11-08",
+  },
+  {
+    id: "EMP-005",
+    name: "Sofia Garcia",
+    email: "sofia.garcia@example.com",
+    role: "Recruiter",
+    department: "Human Resources",
+    status: "Probation",
+    joinedAt: "2025-02-03",
+  },
+];
+
 export const actionIcons = {
   more: FiMoreHorizontal,
   up: FiChevronUp,

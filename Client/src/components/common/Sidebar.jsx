@@ -123,7 +123,7 @@ const Sidebar = ({
     <>
       <aside
         className={`common_sidebar ${
-          isCollapsed ? "w-20 min-w-0" : ""
+          isCollapsed ? "w-20 min-w-0" : "w-100"
         } shrink-0 bg-surface-hover h-screen overflow-x-hidden overflow-y-auto transition-all duration-300 ease-in-out`}
       >
 
