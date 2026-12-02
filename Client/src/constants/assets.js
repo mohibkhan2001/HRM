@@ -83,11 +83,6 @@ export const sidebarMenus = {
       title: "People",
       items: [
         { label: "Employees", icon: "Users", path: "/employees" },
-        {
-          label: "Employee Directory",
-          icon: "Contact",
-          path: "/employee-directory",
-        },
         { label: "Departments", icon: "Building2", path: "/departments" },
         { label: "Designations", icon: "Briefcase", path: "/designations" },
         {
@@ -500,4 +495,44 @@ export const WEEKLY_ATTENDANCE_DATA = [
   { day: "Fri", present: 81, absent: 12, late: 7 },
   { day: "Sat", present: 75, absent: 17, late: 8 },
   { day: "Sun", present: 80, absent: 13, late: 7 },
+];
+
+
+export const departmentsData = [
+  {
+    id: 1,
+    name: "Human Resources",
+    description: "Managing employee relations, recruitment, and organizational development.",
+    employeeCount: 12,
+  },
+  {
+    id: 2,
+    name: "Engineering",
+    description: "Building, maintaining, and improving company products and technology.",
+    employeeCount: 28,
+  },
+  {
+    id: 3,
+    name: "Finance",
+    description: "Handling financial planning, accounting, and company budgets.",
+    employeeCount: 8,
+  },
+  {
+    id: 4,
+    name: "Marketing",
+    description: "Managing brand strategy, campaigns, and customer engagement.",
+    employeeCount: 15,
+  },
+  {
+    id: 5,
+    name: "Sales",
+    description: "Driving revenue through customer acquisition and relationship management.",
+    employeeCount: 18,
+  },
+  {
+    id: 6,
+    name: "Operations",
+    description: "Overseeing daily business operations and internal processes.",
+    employeeCount: 10,
+  },
 ];

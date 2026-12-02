@@ -69,7 +69,6 @@ const Sidebar = ({
       title: "People",
       items: [
         { label: "Employees", icon: Users, to: "/employees" },
-        { label: "Employee Directory", icon: Contact },
         { label: "Departments", icon: Building2, to: "/departments" },
         { label: "Designations", icon: Briefcase },
         { label: "Organization Chart", icon: Network },
@@ -277,8 +276,8 @@ const Sidebar = ({
       <Tooltip
         id="sidebar-menu-tooltip"
         place="right"
-        className="!bg-indigo-400 text-white  rounded-full px-3 py-1.5 text-xs font-medium shadow-md"
-        classNameArrow="!bg-indigo-400"
+        className="!bg-indigo-600 text-white  rounded-full px-3 py-1.5 text-xs font-medium shadow-md z-100"
+        classNameArrow="!bg-indigo-600"
       />
     </>
   );

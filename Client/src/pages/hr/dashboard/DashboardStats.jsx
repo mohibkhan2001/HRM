@@ -6,8 +6,8 @@ import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { PickerDay } from "@mui/x-date-pickers/PickerDay";
 import dayjs from "dayjs";
-import AddEmployeeBtn from "../../../../components/common/addEmployeeBtn";
-import Greetings from "../../../../components/dashboard/Greetings";
+import AddEmployeeBtn from "../../../components/common/addEmployeeBtn";
+import Greetings from "../../../components/dashboard/Greetings";
 
 const RangePickerDay = ({ day, startDate, endDate, ...other }) => {
   const isRangeStart = day.isSame(startDate, "day");

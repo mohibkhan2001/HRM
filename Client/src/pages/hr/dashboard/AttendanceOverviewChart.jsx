@@ -8,7 +8,7 @@ import {
   Tooltip,
 } from "recharts";
 
-import { WEEKLY_ATTENDANCE_DATA } from "../../../../constants/assets";
+import { WEEKLY_ATTENDANCE_DATA } from "../../../constants/assets";
 
 const AttendanceOverviewChart = ({ data = WEEKLY_ATTENDANCE_DATA }) => {
   return (

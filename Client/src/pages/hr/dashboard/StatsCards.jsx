@@ -1,5 +1,5 @@
-import { dashboardStatsData } from "../../../../constants/assets";
-import StatsCard from "../../../../components/dashboard/StatsCard";
+import { dashboardStatsData } from "../../../constants/assets";
+import StatsCard from "../../../components/dashboard/StatsCard";
 
 const StatsCards = ({ onCardAction }) => {
   return (

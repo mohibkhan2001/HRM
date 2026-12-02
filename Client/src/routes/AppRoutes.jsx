@@ -7,10 +7,10 @@ import MainLayout from "../layouts/MainLayout";
 // import ForgotPassword from "../pages/auth/ForgotPassword";
 
 // Dashboards
-import MainAdminDashboard from "../pages/dashboard/Admin/MainAdminDashboard";
-import TeamLeadDashboard from "../pages/dashboard/Team Lead/TeamLeadDashboard";
-import EmployeeDashboard from "../pages/dashboard/Employee/EmployeeDashboard";
-import HRDashboard from "../pages/dashboard/HR/HR_Dashboard/HRDashboard"
+import MainAdminDashboard from "../pages/admin/MainAdminDashboard";
+import TeamLeadDashboard from "../pages/team-lead/TeamLeadDashboard";
+import EmployeeDashboard from "../pages/employee/EmployeeDashboard";
+import HRDashboard from "../pages/hr/dashboard/HRDashboard";
 
 
 // Example Module Pages
@@ -19,8 +19,8 @@ import LeaveManagement from "../pages/leaves/LeaveManagement";
 import Payroll from "../pages/payroll/Payroll";
 import Recruitment from "../pages/recruitment/Recruitment";
 import Settings from "../pages/settings/Settings";
-import Employees from "../pages/dashboard/HR/employees/Employees";
-import Departments from "../pages/dashboard/HR/employees/Departments";
+import Employees from "../pages/hr/employees/Employees";
+import Departments from "../pages/hr/departments/Departments";
 
 const AppRoutes = () => {
   return (
