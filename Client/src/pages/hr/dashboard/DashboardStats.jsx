@@ -40,14 +40,12 @@ const RangePickerDay = ({ day, startDate, endDate, ...other }) => {
   );
 };
 
-const DashboardStats = () => {
+const DashboardStats = ({ greetingsHeading, greetingsDescription }) => {
   const [dateRangeAnchor, setDateRangeAnchor] = useState(null);
   const [dateRange, setDateRange] = useState(() => {
     const today = dayjs();
     return { startDate: today.startOf("month"), endDate: today };
   });
-
-  
 
   const handleDateSelect = (date) => {
     if (!date || !date.isValid()) return;
@@ -75,7 +73,10 @@ const DashboardStats = () => {
   return (
     <div className="dashboard_stats flex flex-wrap items-center justify-between gap-6">
       {/* Greetings section */}
-      <Greetings/>
+      <Greetings
+        greetingsHeading={greetingsHeading}
+        greetingsDescription={greetingsDescription}
+      />
 
       {/* Date range picker & actions */}
       <div className="cta_date flex flex-wrap items-center justify-end gap-3">
