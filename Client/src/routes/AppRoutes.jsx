@@ -14,13 +14,13 @@ import HRDashboard from "../pages/hr/dashboard/HRDashboard";
 
 
 // Example Module Pages
-import Attendance from "../pages/attendance/Attendance";
 import LeaveManagement from "../pages/leaves/LeaveManagement";
 import Payroll from "../pages/payroll/Payroll";
 import Recruitment from "../pages/recruitment/Recruitment";
 import Settings from "../pages/settings/Settings";
 import Employees from "../pages/hr/employees/Employees";
 import Departments from "../pages/hr/departments/Departments";
+import Attendance from "../pages/hr/attendance/Attendance";
 
 const AppRoutes = () => {
   return (

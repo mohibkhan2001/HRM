@@ -71,7 +71,6 @@ const Sidebar = ({
         { label: "Employees", icon: Users, to: "/employees" },
         { label: "Departments", icon: Building2, to: "/departments" },
         { label: "Designations", icon: Briefcase },
-        { label: "Organization Chart", icon: Network },
         { label: "Employee Documents", icon: FolderOpen },
       ],
     },
@@ -79,11 +78,8 @@ const Sidebar = ({
       title: "Workforce",
       items: [
         { label: "Attendance", icon: Clock, to: "/attendance" },
-        { label: "Attendance Corrections", icon: ClipboardCheck },
         { label: "Leave Management", icon: CalendarDays, to: "/leaves" },
         { label: "Leave Approvals", icon: ClipboardCheck },
-        { label: "Holidays", icon: CalendarCheck },
-        { label: "Shifts & Scheduling", icon: CalendarClock },
       ],
     },
     {
@@ -92,15 +88,6 @@ const Sidebar = ({
         { label: "Recruitment", icon: UserPlus, to: "/recruitment" },
         { label: "Candidates", icon: Users },
         { label: "Onboarding", icon: UserCheck },
-        { label: "Offboarding", icon: UserMinus },
-      ],
-    },
-    {
-      title: "Development",
-      items: [
-        { label: "Performance Reviews", icon: TrendingUp },
-        { label: "Goals & Objectives", icon: Target },
-        { label: "Training & Development", icon: GraduationCap },
       ],
     },
     {
@@ -108,7 +95,7 @@ const Sidebar = ({
       items: [
         { label: "Payroll", icon: Wallet, to: "/payroll" },
         { label: "Benefits", icon: HeartHandshake },
-        { label: "Expenses", icon: Receipt },
+        { label: "Inventory", icon: Receipt },
         { label: "Assets", icon: Laptop },
         { label: "Announcements", icon: Megaphone },
         { label: "HR Policies", icon: FileText },
@@ -276,8 +263,8 @@ const Sidebar = ({
       <Tooltip
         id="sidebar-menu-tooltip"
         place="right"
-        className="!bg-indigo-600 text-white  rounded-full px-3 py-1.5 text-xs font-medium shadow-md z-100"
-        classNameArrow="!bg-indigo-600"
+        className=" z-100"
+        classNameArrow=""
       />
     </>
   );

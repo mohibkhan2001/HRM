@@ -64,10 +64,9 @@ const EmployeeDirectory = () => {
           <Table.Head id="id" label="Employee ID" />
           <Table.Head id="name" label="Name" />
           <Table.Head id="email" label="Email" />
-          <Table.Head id="role" label="Role" />
+          <Table.Head id="role" label="Designation" />
           <Table.Head id="department" label="Department" />
           <Table.Head id="status" label="Status" />
-          <Table.Head id="joinedAt" label="Date joined" />
         </Table.Header>
         <Table.Body items={pageEmployees}>
           {(employee) => (
@@ -87,7 +86,6 @@ const EmployeeDirectory = () => {
                   {employee.status}
                 </span>
               </Table.Cell>
-              <Table.Cell>{employee.joinedAt}</Table.Cell>
             </Table.Row>
           )}
         </Table.Body>
