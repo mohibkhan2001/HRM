@@ -95,8 +95,8 @@ const Sidebar = ({
       items: [
         { label: "Payroll", icon: Wallet, to: "/payroll" },
         { label: "Benefits", icon: HeartHandshake },
-        { label: "Inventory", icon: Receipt },
-        { label: "Assets", icon: Laptop },
+        { label: "Inventory", icon: Receipt, to: "/inventory" },
+        { label: "Assets", icon: Laptop, to: "/assets" },
         { label: "Announcements", icon: Megaphone },
         { label: "HR Policies", icon: FileText },
         { label: "Reports", icon: FileBarChart },

@@ -14,13 +14,15 @@ import HRDashboard from "../pages/hr/dashboard/HRDashboard";
 
 
 // Example Module Pages
-import LeaveManagement from "../pages/leaves/LeaveManagement";
-import Payroll from "../pages/payroll/Payroll";
 import Recruitment from "../pages/recruitment/Recruitment";
 import Settings from "../pages/settings/Settings";
 import Employees from "../pages/hr/employees/Employees";
 import Departments from "../pages/hr/departments/Departments";
 import Attendance from "../pages/hr/attendance/Attendance";
+import Payroll from "../pages/hr/payroll/Payroll";
+import LeaveManagement from "../pages/hr/leaves/LeaveManagement";
+import Inventory from "../pages/hr/Inventory/Inventory";
+import Assets from "../pages/hr/Assets/Assets";
 
 const AppRoutes = () => {
   return (
@@ -53,6 +55,8 @@ const AppRoutes = () => {
         <Route path="/payroll" element={<Payroll />} />
         <Route path="/recruitment" element={<Recruitment />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/inventory" element={< Inventory/>} />
+        <Route path="/assets" element={< Assets/>} />
       </Route>
 
       {/* Default Routes */}
