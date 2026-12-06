@@ -1,9 +1,8 @@
-import { Bell, CalendarDays, CircleHelp, Search, Plus } from "lucide-react";
+import { Bell, CalendarDays, CircleHelp, Menu, Search } from "lucide-react";
 import { ChevronRight } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import AddEmployeeBtn from "./addEmployeeBtn";
-import { getCurrentDate } from "../../utils/dateUtils";
+import useCurrentDate from "../../hooks/useCurrentDate";
 
 const pageNames = {
   "/hr/dashboard": "Dashboard",
@@ -19,18 +18,14 @@ const pageNames = {
   "/settings": "Settings",
 };
 
-const Header = ({ isSidebarCollapsed }) => {
+const Header = ({
+  isSidebarCollapsed,
+  isMobileSidebarOpen,
+  onToggleMobileSidebar,
+}) => {
   const location = useLocation();
   const currentPage = pageNames[location.pathname] || "Dashboard";
-  const [currentDate, setCurrentDate] = useState(getCurrentDate());
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setCurrentDate(getCurrentDate());
-    }, 60_000);
-
-    return () => clearInterval(intervalId);
-  }, []);
+  const currentDate = useCurrentDate();
 
   return (
     <header
@@ -38,6 +33,18 @@ const Header = ({ isSidebarCollapsed }) => {
         isSidebarCollapsed ? "app-header--merged" : ""
       }`}
     >
+      <button
+        type="button"
+        aria-label={
+          isMobileSidebarOpen ? "Close navigation menu" : "Open navigation menu"
+        }
+        aria-expanded={isMobileSidebarOpen}
+        aria-controls="primary-sidebar"
+        onClick={onToggleMobileSidebar}
+        className="app-mobile-menu-button"
+      >
+        <Menu size={20} aria-hidden="true" />
+      </button>
       <div className="header-breadcrumb flex h-full items-center">
         <div className="flex items-center gap-2 whitespace-nowrap text-[13px]">
           <span className="font-medium text-slate-300">HRM360</span>

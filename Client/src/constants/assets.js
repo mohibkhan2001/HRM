@@ -435,6 +435,7 @@ export const employeesData = [
     department: "Human Resources",
     status: "Active",
     joinedAt: "2023-04-15",
+    remainingLeaves: 10,
   },
   {
     id: "EMP-002",
@@ -444,6 +445,7 @@ export const employeesData = [
     department: "Engineering",
     status: "Active",
     joinedAt: "2022-09-05",
+    remainingLeaves: 10,
   },
   {
     id: "EMP-003",
@@ -453,6 +455,7 @@ export const employeesData = [
     department: "Design",
     status: "On leave",
     joinedAt: "2024-01-22",
+    remainingLeaves: 10,
   },
   {
     id: "EMP-004",
@@ -462,6 +465,7 @@ export const employeesData = [
     department: "Finance",
     status: "Active",
     joinedAt: "2021-11-08",
+    remainingLeaves: 10,
   },
   {
     id: "EMP-005",
@@ -471,6 +475,7 @@ export const employeesData = [
     department: "Human Resources",
     status: "Probation",
     joinedAt: "2025-02-03",
+    remainingLeaves: 10,
   },
 ];
 

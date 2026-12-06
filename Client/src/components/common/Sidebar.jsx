@@ -3,22 +3,14 @@ import {
   LayoutDashboard,
   Bell,
   Users,
-  Contact,
   Building2,
   Briefcase,
-  Network,
   FolderOpen,
   Clock,
   ClipboardCheck,
   CalendarDays,
-  CalendarCheck,
-  CalendarClock,
   UserPlus,
   UserCheck,
-  UserMinus,
-  TrendingUp,
-  Target,
-  GraduationCap,
   Wallet,
   HeartHandshake,
   Receipt,
@@ -29,6 +21,7 @@ import {
   Settings,
   ChevronLeft,
   LogOut,
+  X,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -37,6 +30,8 @@ import "react-tooltip/dist/react-tooltip.css";
 
 const Sidebar = ({
   isCollapsed,
+  isMobileOpen,
+  onMobileClose,
   onToggle,
   currentUser = { name: "Mohib Khan", role: "HR Admin" },
   onLogout,
@@ -108,9 +103,10 @@ const Sidebar = ({
   return (
     <>
       <aside
+        id="primary-sidebar"
         className={`common_sidebar ${
           isCollapsed ? "w-20 min-w-0" : "w-100"
-        } shrink-0 bg-surface-hover h-screen overflow-x-hidden overflow-y-auto transition-all duration-300 ease-in-out`}
+        } ${isMobileOpen ? "mobile-open" : ""} shrink-0 bg-surface-hover h-screen overflow-x-hidden overflow-y-auto transition-all duration-300 ease-in-out`}
       >
 
       {/* Logo */}
@@ -145,6 +141,14 @@ const Sidebar = ({
               isCollapsed ? "rotate-180" : ""
             }`}
           />
+        </button>
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={onMobileClose}
+          className="sidebar-mobile-close rounded-md p-1 text-gray-500 hover:bg-gray-200"
+        >
+          <X size={20} aria-hidden="true" />
         </button>
       </div>
 
@@ -181,6 +185,7 @@ const Sidebar = ({
                       <NavLink
                         to={item.to}
                         end
+                        onClick={onMobileClose}
                         data-tooltip-id={
                           isCollapsed ? "sidebar-menu-tooltip" : undefined
                         }

@@ -1,4 +1,5 @@
 import { CalendarDays } from "lucide-react";
+import PageContainer from "../../../components/common/PageContainer";
 import { payrollPayslipsData } from "../../../constants/assets";
 import GeneratePayslipsButton from "../../../components/payroll/GeneratePayslipsButton"
 import Greetings from "../../../components/dashboard/Greetings"
@@ -16,7 +17,7 @@ const monthLabel = new Intl.DateTimeFormat("en", {
 
 const Payroll = () => {
   return (
-    <div className="flex flex-col gap-6 px-6 py-12 lg:px-10">
+    <PageContainer>
       <div className="flex flex-wrap items-center justify-between gap-6">
         <Greetings
           showDate={false}
@@ -42,7 +43,7 @@ const Payroll = () => {
         monthLabel={monthLabel}
         formatCurrency={formatCurrency}
       />
-    </div>
+    </PageContainer>
   );
 };
 

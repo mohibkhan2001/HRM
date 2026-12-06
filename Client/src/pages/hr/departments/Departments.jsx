@@ -1,4 +1,5 @@
 import DepartmentCard from "../../../components/department/DepartmentCard";
+import PageContainer from "../../../components/common/PageContainer";
 import { departmentsData } from "../../../constants/assets";
 
 const Departments = () => {
@@ -6,7 +7,7 @@ const Departments = () => {
     console.log("Adding employee to:", department.name);
   };
   return (
-    <div className="flex flex-col gap-6 px-6 py-12 lg:px-10">
+    <PageContainer>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
@@ -33,7 +34,7 @@ const Departments = () => {
           />
         ))}
       </section>
-    </div>
+    </PageContainer>
   );
 };
 

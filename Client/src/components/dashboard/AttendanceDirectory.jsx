@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { Table, TableCard } from "../application/table/table";
 import { employeesData } from "../../constants/assets";
+import useSearchPagination from "../../hooks/useSearchPagination";
 
 const PAGE_SIZE = 10;
 
@@ -51,24 +51,17 @@ const attendanceRecords = employeesData.map((employee) => ({
 }));
 
 const AttendanceDirectory = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const normalizedSearch = searchQuery.trim().toLowerCase();
-  const filteredRecords = attendanceRecords.filter((record) =>
-    Object.values(record).some((value) =>
-      String(value ?? "")
-        .toLowerCase()
-        .includes(normalizedSearch),
-    ),
-  );
-  const pageCount = Math.max(1, Math.ceil(filteredRecords.length / PAGE_SIZE));
-  const page = Math.min(currentPage, pageCount);
-  const pageRecords = filteredRecords.slice(
-    (page - 1) * PAGE_SIZE,
-    page * PAGE_SIZE,
-  );
-  const firstRecord = filteredRecords.length ? (page - 1) * PAGE_SIZE + 1 : 0;
-  const lastRecord = Math.min(page * PAGE_SIZE, filteredRecords.length);
+  const {
+    searchQuery,
+    updateSearchQuery,
+    filteredItems: filteredRecords,
+    pageItems: pageRecords,
+    page,
+    pageCount,
+    firstItem: firstRecord,
+    lastItem: lastRecord,
+    setPage,
+  } = useSearchPagination(attendanceRecords, PAGE_SIZE);
 
   return (
     <TableCard.Root>
@@ -86,10 +79,7 @@ const AttendanceDirectory = () => {
             <input
               type="search"
               value={searchQuery}
-              onChange={(event) => {
-                setSearchQuery(event.target.value);
-                setCurrentPage(1);
-              }}
+              onChange={(event) => updateSearchQuery(event.target.value)}
               placeholder="Search attendance..."
               aria-label="Search attendance records"
               className="min-w-0 flex-1 border-0 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
@@ -146,7 +136,7 @@ const AttendanceDirectory = () => {
             type="button"
             aria-label="Previous page"
             disabled={page === 1}
-            onClick={() => setCurrentPage(page - 1)}
+            onClick={() => setPage(page - 1)}
             className="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft size={16} aria-hidden="true" />
@@ -155,7 +145,7 @@ const AttendanceDirectory = () => {
             type="button"
             aria-label="Next page"
             disabled={page === pageCount}
-            onClick={() => setCurrentPage(page + 1)}
+            onClick={() => setPage(page + 1)}
             className="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronRight size={16} aria-hidden="true" />

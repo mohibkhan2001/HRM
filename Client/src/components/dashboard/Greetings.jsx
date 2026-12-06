@@ -1,25 +1,11 @@
-import { useEffect, useState } from "react";
-import { getCurrentDate } from "../../utils/dateUtils";
+import useCurrentDate from "../../hooks/useCurrentDate";
 
 const Greetings = ({
   greetingsHeading,
   greetingsDescription,
   showDate = true,
 }) => {
-  const [currentDate, setCurrentDate] = useState(() =>
-    showDate ? getCurrentDate() : ""
-  );
-
-  useEffect(() => {
-    if (!showDate) return;
-
-    setCurrentDate(getCurrentDate());
-    const intervalId = setInterval(() => {
-      setCurrentDate(getCurrentDate());
-    }, 60_000);
-
-    return () => clearInterval(intervalId);
-  }, [showDate]);
+  const currentDate = useCurrentDate(showDate);
 
   return (
     <div>
@@ -36,7 +22,9 @@ const Greetings = ({
         {(greetingsHeading || greetingsDescription) && (
           <div className="flex flex-col gap-3">
             {greetingsHeading && (
-              <h1 className="text-5xl font-bold">{greetingsHeading}</h1>
+              <h1 className="text-3xl font-bold sm:text-5xl">
+                {greetingsHeading}
+              </h1>
             )}
             {greetingsDescription && (
               <p className="font-light text-gray-400">

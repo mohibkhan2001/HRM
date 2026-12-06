@@ -132,7 +132,13 @@ const DashboardStats = ({ greetingsHeading, greetingsDescription }) => {
             transformOrigin={{ vertical: "top", horizontal: "left" }}
             slotProps={{
               paper: {
-                sx: { mt: 1, borderRadius: 2, p: 2, boxShadow: 3 },
+                sx: {
+                  mt: 1,
+                  borderRadius: 2,
+                  p: { xs: 1, sm: 2 },
+                  maxWidth: "calc(100vw - 16px)",
+                  boxShadow: 3,
+                },
               },
             }}
           >
@@ -158,6 +164,16 @@ const DashboardStats = ({ greetingsHeading, greetingsDescription }) => {
                   },
                 }}
                 sx={{
+                  width: {
+                    xs: "min(320px, calc(100vw - 48px))",
+                    sm: 320,
+                  },
+                  minWidth: 0,
+                  "& .MuiPickersDay-root, & .MuiDayCalendar-weekDayLabel": {
+                    width: { xs: 32, sm: 36 },
+                    height: { xs: 32, sm: 36 },
+                    margin: { xs: 0, sm: "0 2px" },
+                  },
                   "& .MuiPickersDay-root.Mui-selected": {
                     backgroundColor: "#4f46e5",
                   },

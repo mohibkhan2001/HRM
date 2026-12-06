@@ -1,10 +1,7 @@
-import { useState } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
-import {
-  Table,
-  TableCard,
-} from "../application/table/table";
+import { Table, TableCard } from "../application/table/table";
 import { employeesData } from "../../constants/assets";
+import useSearchPagination from "../../hooks/useSearchPagination";
 
 const employeeStatusClasses = {
   Active: "bg-emerald-50 text-emerald-700",
@@ -15,26 +12,17 @@ const employeeStatusClasses = {
 const PAGE_SIZE = 10;
 
 const EmployeeDirectory = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const normalizedSearch = searchQuery.trim().toLowerCase();
-  const filteredEmployees = employeesData.filter((employee) =>
-    Object.values(employee).some((value) =>
-      String(value ?? "")
-        .toLowerCase()
-        .includes(normalizedSearch),
-    ),
-  );
-  const pageCount = Math.max(1, Math.ceil(filteredEmployees.length / PAGE_SIZE));
-  const page = Math.min(currentPage, pageCount);
-  const pageEmployees = filteredEmployees.slice(
-    (page - 1) * PAGE_SIZE,
-    page * PAGE_SIZE,
-  );
-  const firstEmployee = filteredEmployees.length
-    ? (page - 1) * PAGE_SIZE + 1
-    : 0;
-  const lastEmployee = Math.min(page * PAGE_SIZE, filteredEmployees.length);
+  const {
+    searchQuery,
+    updateSearchQuery,
+    filteredItems: filteredEmployees,
+    pageItems: pageEmployees,
+    page,
+    pageCount,
+    firstItem: firstEmployee,
+    lastItem: lastEmployee,
+    setPage,
+  } = useSearchPagination(employeesData, PAGE_SIZE);
 
   return (
     <TableCard.Root>
@@ -48,10 +36,7 @@ const EmployeeDirectory = () => {
             <input
               type="search"
               value={searchQuery}
-              onChange={(event) => {
-                setSearchQuery(event.target.value);
-                setCurrentPage(1);
-              }}
+              onChange={(event) => updateSearchQuery(event.target.value)}
               placeholder="Search employees..."
               aria-label="Search employees"
               className="min-w-0 flex-1 border-0 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
@@ -67,6 +52,7 @@ const EmployeeDirectory = () => {
           <Table.Head id="role" label="Designation" />
           <Table.Head id="department" label="Department" />
           <Table.Head id="status" label="Status" />
+          <Table.Head id="leaves" label="Remaining Leaves" />
         </Table.Header>
         <Table.Body items={pageEmployees}>
           {(employee) => (
@@ -76,6 +62,7 @@ const EmployeeDirectory = () => {
               <Table.Cell>{employee.email}</Table.Cell>
               <Table.Cell>{employee.role}</Table.Cell>
               <Table.Cell>{employee.department}</Table.Cell>
+
               <Table.Cell>
                 <span
                   className={`rounded-full px-2.5 py-1 text-xs font-medium ${
@@ -86,6 +73,7 @@ const EmployeeDirectory = () => {
                   {employee.status}
                 </span>
               </Table.Cell>
+              <Table.Cell>{employee.remainingLeaves}</Table.Cell>
             </Table.Row>
           )}
         </Table.Body>
@@ -104,7 +92,7 @@ const EmployeeDirectory = () => {
             type="button"
             aria-label="Previous page"
             disabled={page === 1}
-            onClick={() => setCurrentPage(page - 1)}
+            onClick={() => setPage(page - 1)}
             className="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft size={16} aria-hidden="true" />
@@ -113,7 +101,7 @@ const EmployeeDirectory = () => {
             type="button"
             aria-label="Next page"
             disabled={page === pageCount}
-            onClick={() => setCurrentPage(page + 1)}
+            onClick={() => setPage(page + 1)}
             className="flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronRight size={16} aria-hidden="true" />
